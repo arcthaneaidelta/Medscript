@@ -8,8 +8,9 @@
     "build": "electron-vite build",
     "preview": "electron-vite preview",
     "package": "electron-vite build && electron-builder",
-    "build:web": "vite build"
+    "build:web": "vite build src/renderer --outDir ../../dist"
   },
+
 
   "devDependencies": {
     "@electron-toolkit/eslint-config-ts": "^2.0.0",

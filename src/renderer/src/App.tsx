@@ -16,13 +16,15 @@ import ReviewInterface from './ReviewInterface'
 import SettingsView from './SettingsView'
 import HistoryView from './HistoryView'
 import TemplatesView from './TemplatesView'
-
+import LoadingScreen from './LoadingScreen'
 
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('new')
   const [sidebarOpen, setSidebarOpen] = useState(true)
   const [sessionTranscript, setSessionTranscript] = useState([])
+  const [isLoading, setIsLoading] = useState(true)
+
 
   const handleTranscription = (transcript) => {
     setSessionTranscript(transcript)
@@ -53,7 +55,13 @@ export default function App() {
   ]
 
   return (
-    <div className="flex h-screen bg-background text-charcoal overflow-hidden font-sans">
+    <>
+      <AnimatePresence>
+        {isLoading && <LoadingScreen onFinished={() => setIsLoading(false)} />}
+      </AnimatePresence>
+
+      <div className="flex h-screen bg-background text-charcoal overflow-hidden font-sans">
+
       {/* Sidebar */}
       <motion.aside 
         initial={false}
@@ -176,8 +184,10 @@ export default function App() {
       </main>
 
     </div>
+    </>
   )
 }
+
 
 function ConsultationView({ onResult }) {
   const [isRecording, setIsRecording] = useState(false)

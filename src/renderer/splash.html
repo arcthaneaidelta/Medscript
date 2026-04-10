@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>MedScript Pro - Initializing...</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background: #F9FAFB;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        overflow: hidden;
+        font-family: 'Inter', system-ui, sans-serif;
+        color: #1F2937;
+      }
+
+      .mesh-bg {
+        position: fixed;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle at center, rgba(59, 130, 246, 0.03) 0%, transparent 50%),
+                    radial-gradient(circle at 30% 30%, rgba(16, 185, 129, 0.02) 0%, transparent 40%);
+        z-index: -1;
+        animation: rotate 60s linear infinite;
+      }
+
+      @keyframes rotate {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+
+      .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+      }
+
+      #logo-svg {
+        width: 120px;
+        height: 120px;
+      }
+
+      .text-container {
+        text-align: center;
+      }
+
+      .title {
+        font-size: 1.25rem;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 0.5rem;
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      .status {
+        font-size: 0.875rem;
+        color: #4B5563;
+        opacity: 0.6;
+        height: 1.5rem;
+      }
+
+      .progress-bar {
+        width: 200px;
+        height: 2px;
+        background: rgba(0, 0, 0, 0.05);
+        border-radius: 2px;
+        overflow: hidden;
+        margin-top: 1rem;
+      }
+
+      .progress-fill {
+        width: 0%;
+        height: 100%;
+        background: #3B82F6;
+        transition: width 0.5s ease-out;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="mesh-bg"></div>
+    <div class="container">
+      <svg id="logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Abstract Medical Logic / Cross -->
+        <path id="path-1" d="M30 50 H70" stroke="#3B82F6" stroke-width="2" stroke-linecap="round"/>
+        <path id="path-2" d="M50 30 V70" stroke="#3B82F6" stroke-width="2" stroke-linecap="round"/>
+        <path id="path-3" d="M50 50 M20 20 C20 10 30 10 30 20 V80 C30 90 20 90 20 80 V20" stroke="#10B981" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+        <circle id="logo-dot" cx="50" cy="50" r="1.5" fill="#3B82F6" opacity="0"/>
+      </svg>
+
+      <div class="text-container">
+        <div class="title" id="app-title">MedScript Pro</div>
+        <div class="status" id="status-text">Preparing your workspace...</div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="../../node_modules/animejs/lib/anime.min.js"></script>
+    <script>
+      // Animation Logic
+      const anime = window.anime;
+      
+      const timeline = anime.timeline({
+        easing: 'easeInOutSine'
+      });
+
+      timeline
+        .add({
+          targets: '#path-1, #path-2',
+          strokeDashoffset: [anime.setDashoffset, 0],
+          duration: 1500,
+          delay: 500
+        })
+        .add({
+          targets: '#path-3',
+          strokeDashoffset: [anime.setDashoffset, 0],
+          duration: 2000,
+          offset: '-=1000'
+        })
+        .add({
+          targets: '#logo-dot',
+          opacity: [0, 1],
+          scale: [0, 1.5, 1],
+          duration: 800
+        })
+        .add({
+          targets: '#app-title',
+          opacity: [0, 1],
+          translateY: [10, 0],
+          duration: 1000,
+          offset: '-=500'
+        });
+
+      // Status messages sequence
+      const statusText = document.getElementById('status-text');
+      const progressFill = document.getElementById('progress-fill');
+      const messages = [
+        { text: "Analyzing clinical modules...", progress: 30 },
+        { text: "Optimizing transcription engine...", progress: 60 },
+        { text: "Loading orthodontic templates...", progress: 85 },
+        { text: "Securing local workspace...", progress: 100 }
+      ];
+
+      let msgIndex = 0;
+      function updateStatus() {
+        if (msgIndex < messages.length) {
+          statusText.innerText = messages[msgIndex].text;
+          progressFill.style.width = messages[msgIndex].progress + '%';
+          msgIndex++;
+          setTimeout(updateStatus, 1500 + Math.random() * 1000);
+        }
+      }
+
+      setTimeout(updateStatus, 2000);
+    </script>
+  </body>
+</html>

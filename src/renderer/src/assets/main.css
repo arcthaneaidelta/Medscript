@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-charcoal selection:bg-accent-blue-soft selection:text-charcoal;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-surface/80 backdrop-blur-md border border-white/20 shadow-soft rounded-2xl;
+  }
+
+  .premium-shadow {
+    @apply shadow-premium;
+  }
+
+  .btn-primary {
+    @apply bg-charcoal text-white px-6 py-2 rounded-xl font-medium hover:bg-black transition-all duration-300 active:scale-95 disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply bg-white border border-gray-200 text-charcoal px-6 py-2 rounded-xl font-medium hover:bg-gray-50 transition-all duration-300 active:scale-95;
+  }
+
+  .input-field {
+    @apply bg-white border border-gray-200 px-4 py-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent-blue/20 focus:border-accent-blue transition-all;
+  }
+}
+
+/* Custom Scrollbar for Notion feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
